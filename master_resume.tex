@@ -325,8 +325,9 @@
 % ROLES: Computer Vision, Perception, Data Science (statistical testing)
 \projectHeading{Image Classification \& Semantic Segmentation (Computer Vision)}{}
 \resumeItemListStart
-\resumeItem{Fine-tuned a pretrained \textbf{ResNet50 CNN} backbone for multi-label image classification and \textbf{semantic segmentation}, using differential learning rates and hybrid classification/segmentation losses.}
-\resumeItem{Validated model differences with custom \textbf{Wilcoxon Signed-Rank tests} and \textbf{bootstrap resampling} to estimate confidence intervals for mIoU.}
+\resumeItem{\textbf{Multi-Label Classification:} Fine-tuned an ImageNet-pretrained \textbf{ResNet-50} backbone with a custom multi-layer MLP head (2048$\to$512$\to$256$\to$20 with BatchNorm, ReLU, and Dropout) using \textbf{BCEWithLogitsLoss}, AdamW, and cosine annealing across 20 object classes (2,200 images), achieving \textbf{0.7843 (78.43\%) validation Mean F1}.}
+\resumeItem{\textbf{Semantic Segmentation:} Designed a custom \textbf{ResNet50-UNet} with a 4-stage multi-scale skip-fusion decoder trained on a composite \textbf{Cross-Entropy + Soft Dice loss} (with boundary ignore masking), reaching \textbf{62.21\% validation mIoU} (65.05\% at $448\times 448$ with horizontal-flip TTA) and generating Run-Length Encoded (RLE) masks for 713 test images.}
+\resumeItem{\textbf{Statistical Testing:} Evaluated two segmentation variants (\textbf{65.05\% vs.\ 62.06\% mIoU}) across 110 paired images via a non-parametric \textbf{Wilcoxon signed-rank test} ($W = 2416.0$, $p = 0.0577$) and estimated a \textbf{1,000-sample bootstrap 95\% confidence interval} of \textbf{[0.5866, 0.7066]} ($\text{SE} = 0.0301$).}
 \resumeItemListEnd
 
 % ROLES: Data Science, ML fundamentals, NLP, general / mixed roles
