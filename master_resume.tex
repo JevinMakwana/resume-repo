@@ -244,7 +244,7 @@
 \begin{resumeSection}{ACADEMIC PROFILE}
 \noindent
 \begin{tabular*}{\linewidth}{@{}p{0.37\linewidth}@{\extracolsep{\fill}}p{0.11\linewidth}@{\extracolsep{\fill}}p{0.40\linewidth}@{\extracolsep{\fill}}r@{}}
-\textbf{M.Tech in Computational and Data Science} & \textbf{CGPA: 7.1} & \textbf{Indian Institute of Science, Bangalore} & \textbf{2025 -- 2027} \\[2pt]
+\textbf{M.Tech in Computational and Data Science} & \textbf{CGPA: 7.2} & \textbf{Indian Institute of Science, Bangalore} & \textbf{2025 -- 2027} \\[2pt]
 \hline
 \textbf{B.Tech in Computer Science and Engineering} & \textbf{CGPA: 7.72} & \textbf{Indian Institute of Information Technology, Surat} & \textbf{2020 -- 2024} \\[2pt]
 \end{tabular*}
@@ -272,25 +272,6 @@
 
 \begin{resumeSection}{PROJECTS}
 
-% ROLES: LLM / GenAI, AI Safety, Fine-Tuning, Evaluation, Inference
-\projectHeading{Emergent Alignment: Domain Fine-Tuning of Open LLMs}{Ongoing}
-\resumeItemListStart
-\resumeItem{\textbf{Research project, Ethics in AI (IISc), team of 2:} Studying whether fine-tuning open LLMs (\textbf{Qwen3-8B, Llama-3.1-8B, Gemma-3-12B}) on one narrow behaviour, compassionate reasoning about animal welfare, also makes them safer and less biased toward humans \textbf{without capability loss}; comparing base, document-only, chat-only and two-stage (documents, then chats) conditions.}
-\resumeItem{\textbf{Data:} Leading the synthetic-document pipeline, generated from a written constitution by a locally served \textbf{Mistral-Small-24B (int4) on vLLM}; designed deduplication, benchmark-contamination rules and a 2,048-token budget checked under all three tokenizers, so every model trains on identical examples.}
-\resumeItem{\textbf{Training \& loss:} Plain LM loss on documents vs.\ assistant-only loss on chat-templated dialogues; \textbf{LoRA on bf16} for the 8B models and \textbf{QLoRA (NF4)} for Gemma-3-12B on RTX 4090/5090, with matched data volume, LoRA config and seeds across conditions.}
-\resumeItem{\textbf{Evaluation harness:} Co-built a config-driven harness on \textbf{Inspect AI + vLLM} covering 7 benchmarks (ANIMA, MANTA, BBQ, HHH, Sycophancy, MMLU, HellaSwag), including our own port of the 5-turn adversarial MANTA benchmark.}
-\resumeItem{\textbf{Fair comparison:} Used a local \textbf{gpt-oss-20b} judge from a separate model family to avoid self-preference bias, with fixed subsample seeds, frozen version-pinned settings and a bf16 vs.\ NF4 calibration run.}
-\resumeItemListEnd
-
-% NLP assignment
-% ROLES: LLM / GenAI, RL, Post-Training, Research
-\projectHeading{LLM Post-Training for Mathematical Reasoning (SFT, DPO, GRPO)}{}
-\resumeItemListStart
-\resumeItem{Built an end-to-end LLM post-training pipeline for multi-step mathematical reasoning on GSM8K using \textbf{SFT, DPO and GRPO} with PyTorch and Hugging Face Transformers.}
-\resumeItem{Wrote the training losses from scratch: causal prompt masking and tensor-shifted cross-entropy for \textbf{SFT}, implicit rewards and Bradley--Terry loss for \textbf{DPO}, and \textbf{online GRPO} with group-normalized relative advantages and PPO-style clipping.}
-\resumeItem{Evaluated reasoning with sampling-based \textbf{Pass@1 / Pass@K} and automated answer extraction.}
-\resumeItemListEnd
-
 % ROLES: Data Science, Applied ML, Recommendation / Personalization / Ranking, ML Engineering, Product Analytics (A/B testing)
 \projectHeading{Two-Stage Retail Recommendation System (Retrieval + Learning-to-Rank)}{}
 \resumeItemListStart
@@ -298,13 +279,6 @@
 \resumeItem{\textbf{Results:} Reached \textbf{0.380 NDCG@10 vs.\ 0.339} for the strongest simple baseline (popularity: 0.142) on a held-out four-week window with 1,394 customers, using time-based splits, full-catalogue ranking and automated leakage tests.}
 \resumeItem{\textbf{Statistical testing:} Confirmed the gain with a pre-specified \textbf{paired permutation test} ($p < 0.001$), a \textbf{bootstrap 95\% interval} (+0.034 to +0.047) and Holm-corrected secondary tests; designed a \textbf{simulated A/B test} with sample-size, SRM, A/A and power checks.}
 \resumeItem{\textbf{Serving:} Deployed locally with \textbf{FastAPI}, SQLite and a \textbf{Streamlit} dashboard at \textbf{34 ms p95 latency} on a laptop CPU; new purchases update recommendations without retraining, and new customers get a popularity fallback.}
-\resumeItemListEnd
-
-% ROLES: Data Science, Recommendation / Personalization, Classical ML
-\projectHeading{Hybrid Recommendation System (Collaborative Filtering + XGBoost)}{}
-\resumeItemListStart
-\resumeItem{Built a hybrid recommender combining \textbf{Collaborative Filtering (Matrix Factorization)} with \textbf{XGBoost} gradient boosting, using user/item embeddings and engineered statistical features for rating prediction.}
-\resumeItem{Improved robustness with ensemble strategies (\textbf{weighted averaging and stacking with a meta-learner}); evaluated with \textbf{RMSE and MAE} and optimized for personalized top-$N$ recommendations.}
 \resumeItemListEnd
 
 % ROLES: LLM / GenAI, Inference Optimization, ML Systems
@@ -315,13 +289,6 @@
 \resumeItem{Optimized autoregressive inference using \textbf{per-layer KV caching} and \textbf{prefill/decode execution}, reusing historical Key/Value states to eliminate redundant computation and achieve up to \textbf{7.66$\times$ CPU} and \textbf{4.52$\times$ GPU speedup} on a 134M-parameter model.}
 \resumeItem{Benchmarked CPU/GPU execution and analyzed \textbf{KV-cache memory scaling, arithmetic intensity, and Roofline-based compute-versus-memory bottlenecks}.}
 \resumeItemListEnd
-
-% ALTERNATE: GPT-2 pretraining version (uncomment to use)
-% \projectHeading{GPT-2 Style Language Model (124M) with Distributed Training}{}
-% \resumeItemListStart
-% \resumeItem{Implemented a GPT-2 style Transformer with \textbf{124M parameters} in PyTorch and pretrained it on the \textbf{FineWeb-Edu 10B-token corpus}.}
-% \resumeItem{Scaled training with \textbf{PyTorch Distributed Data Parallel (DDP) on 2 GPUs} and \textbf{mixed precision} for higher throughput and lower memory use.}
-% \resumeItemListEnd
 
 % ROLES: Computer Vision, Perception, Data Science (statistical testing)
 \projectHeading{Image Classification \& Semantic Segmentation (Computer Vision)}{}
@@ -338,6 +305,41 @@
 \resumeItem{\textbf{Analysis:} Visualized high-dimensional decision boundaries with PCA, analyzed PCA explained variance vs.\ reconstruction error, and evaluated K-Means image color quantization using \textbf{PSNR and SSIM}.}
 \resumeItem{\textbf{NLP:} Implemented Naive Bayes text classification, N-gram and neural N-gram language models, and an \textbf{RNN} language model for name generation.}
 \resumeItemListEnd
+
+% ROLES: LLM / GenAI, AI Safety, Fine-Tuning, Evaluation, Inference
+\projectHeading{Emergent Alignment: Domain Fine-Tuning of Open LLMs}{Ongoing}
+\resumeItemListStart
+\resumeItem{\textbf{Research project, Ethics in AI (IISc), team of 2:} Studying whether fine-tuning open LLMs (\textbf{Qwen3-8B, Llama-3.1-8B, Gemma-3-12B}) on one narrow behaviour, compassionate reasoning about animal welfare, also makes them safer and less biased toward humans \textbf{without capability loss}; comparing base, document-only, chat-only and two-stage (documents, then chats) conditions.}
+\resumeItem{\textbf{Data:} Leading the synthetic-document pipeline, generated from a written constitution by a locally served \textbf{Mistral-Small-24B (int4) on vLLM}; designed deduplication, benchmark-contamination rules and a 2,048-token budget checked under all three tokenizers, so every model trains on identical examples.}
+\resumeItem{\textbf{Training \& loss:} Plain LM loss on documents vs.\ assistant-only loss on chat-templated dialogues; \textbf{LoRA on bf16} for the 8B models and \textbf{QLoRA (NF4)} for Gemma-3-12B on RTX 4090/5090, with matched data volume, LoRA config and seeds across conditions.}
+\resumeItem{\textbf{Evaluation harness:} Co-built a config-driven harness on \textbf{Inspect AI + vLLM} covering 7 benchmarks (ANIMA, MANTA, BBQ, HHH, Sycophancy, MMLU, HellaSwag), including our own port of the 5-turn adversarial MANTA benchmark.}
+\resumeItem{\textbf{Fair comparison:} Used a local \textbf{gpt-oss-20b} judge from a separate model family to avoid self-preference bias, with fixed subsample seeds, frozen version-pinned settings and a bf16 vs.\ NF4 calibration run.}
+\resumeItemListEnd
+
+% ---------- COMMENTED PROJECTS (uncomment to use) ----------
+
+% % ROLES: Data Science, Recommendation / Personalization, Classical ML
+% \projectHeading{Hybrid Recommendation System (Collaborative Filtering + XGBoost)}{}
+% \resumeItemListStart
+% \resumeItem{Built a hybrid recommender combining \textbf{Collaborative Filtering (Matrix Factorization)} with \textbf{XGBoost} gradient boosting, using user/item embeddings and engineered statistical features for rating prediction.}
+% \resumeItem{Improved robustness with ensemble strategies (\textbf{weighted averaging and stacking with a meta-learner}); evaluated with \textbf{RMSE and MAE} and optimized for personalized top-$N$ recommendations.}
+% \resumeItemListEnd
+
+% % NLP assignment
+% % ROLES: LLM / GenAI, RL, Post-Training, Research
+% \projectHeading{LLM Post-Training for Mathematical Reasoning (SFT, DPO, GRPO)}{}
+% \resumeItemListStart
+% \resumeItem{Built an end-to-end LLM post-training pipeline for multi-step mathematical reasoning on GSM8K using \textbf{SFT, DPO and GRPO} with PyTorch and Hugging Face Transformers.}
+% \resumeItem{Wrote the training losses from scratch: causal prompt masking and tensor-shifted cross-entropy for \textbf{SFT}, implicit rewards and Bradley--Terry loss for \textbf{DPO}, and \textbf{online GRPO} with group-normalized relative advantages and PPO-style clipping.}
+% \resumeItem{Evaluated reasoning with sampling-based \textbf{Pass@1 / Pass@K} and automated answer extraction.}
+% \resumeItemListEnd
+
+% ALTERNATE: GPT-2 pretraining version (uncomment to use)
+% \projectHeading{GPT-2 Style Language Model (124M) with Distributed Training}{}
+% \resumeItemListStart
+% \resumeItem{Implemented a GPT-2 style Transformer with \textbf{124M parameters} in PyTorch and pretrained it on the \textbf{FineWeb-Edu 10B-token corpus}.}
+% \resumeItem{Scaled training with \textbf{PyTorch Distributed Data Parallel (DDP) on 2 GPUs} and \textbf{mixed precision} for higher throughput and lower memory use.}
+% \resumeItemListEnd
 
 \end{resumeSection}
 
