@@ -2,7 +2,7 @@
 % RESUME - MAKWANA JEVINKUMAR - PubMatic, Machine Learning Engineer
 %------------------------------------------------------------------------------
 
-\documentclass[letterpaper,9.5pt]{article}
+\documentclass[a4paper,9.5pt]{article}
 
 %===========================================================
 % PACKAGES
@@ -256,14 +256,14 @@
 \resumeItemListStart
 \resumeItem{\textbf{Retrieval \& ranking:} Built an end-to-end recommender on \textbf{759,501 real retail purchases}: five retrieval sources (popularity, buy-again, item-item, \textbf{ALS matrix factorization} written in NumPy, and a \textbf{PyTorch two-tower} network) merged by \textbf{Reciprocal Rank Fusion} into 100 candidates, then re-ranked by \textbf{LightGBM LambdaRank}.}
 \resumeItem{\textbf{Results:} Reached \textbf{0.380 NDCG@10 vs.\ 0.339} for the strongest simple baseline (popularity: 0.142) on a held-out four-week window with 1,394 customers, using time-based splits, full-catalogue ranking and automated leakage tests.}
-\resumeItem{\textbf{Statistical testing:} Confirmed the gain with a pre-specified \textbf{paired permutation test} ($p < 0.001$), a \textbf{bootstrap 95\% interval} (+0.034 to +0.047) and Holm-corrected secondary tests; designed a \textbf{simulated A/B test} with sample-size, SRM, A/A and power checks.}
+\resumeItem{\textbf{Statistical testing:} Confirmed the gain with a pre-specified \textbf{paired permutation test} ($p < 0.001$), a \textbf{bootstrap 95\% interval} (+0.034 to +0.047) and Holm-corrected tests; designed a \textbf{simulated A/B test} with sample-size, SRM, A/A and power checks.}
 \resumeItem{\textbf{Serving:} Deployed locally with \textbf{FastAPI}, SQLite and a \textbf{Streamlit} dashboard at \textbf{34 ms p95 latency} on a laptop CPU; new purchases update recommendations without retraining, and new customers get a popularity fallback.}
 \resumeItemListEnd
 
 \projectHeading{Image Classification \& Semantic Segmentation (Computer Vision)}{}
 \resumeItemListStart
-\resumeItem{\textbf{Modelling:} Fine-tuned \textbf{ResNet-50} for 20-class multi-label classification (\textbf{0.7843 validation Mean F1}) and designed a \textbf{ResNet50-UNet} trained on Cross-Entropy + Soft Dice loss for segmentation (\textbf{62.21\% validation mIoU}; 65.05\% with test-time augmentation).}
-\resumeItem{\textbf{Statistical Testing:} Compared two segmentation variants (\textbf{65.05\% vs.\ 62.06\% mIoU}) on 110 paired images with a non-parametric \textbf{Wilcoxon signed-rank test} ($p = 0.0577$) and a \textbf{1,000-sample bootstrap 95\% confidence interval} of [0.5866, 0.7066].}
+\resumeItem{\textbf{Modelling:} Fine-tuned \textbf{ResNet-50} for 20-class multi-label classification (\textbf{0.7843 validation Mean F1}) and designed a \textbf{ResNet50-UNet} trained on Cross-Entropy + Soft Dice loss for segmentation (\textbf{62.21\% validation mIoU}; 65.05\% with TTA).}
+\resumeItem{\textbf{Statistical Testing:} Compared two segmentation variants (\textbf{65.05\% vs.\ 62.06\% mIoU}) on 110 paired images with a \textbf{Wilcoxon signed-rank test} ($p = 0.0577$) and a \textbf{1,000-sample bootstrap 95\% confidence interval} of [0.5866, 0.7066].}
 \resumeItemListEnd
 
 \projectHeading{Transformer Language Model from Scratch \& KV Cache Inference Optimization}{}
@@ -305,9 +305,9 @@
 \item \textbf{Languages:} Python, C, C++, JavaScript, SQL
 \item \textbf{Machine Learning:} Linear/Logistic Regression, SVM, K-Means, Gaussian Mixture Models, PCA, LDA, Naive Bayes, Gradient Boosting (LightGBM, XGBoost), Learning-to-Rank, Matrix Factorization, Collaborative Filtering, Ensemble Methods
 \item \textbf{Statistics \& Experimentation:} Hypothesis Testing, Bootstrap Confidence Intervals, A/B Test Design, Power Analysis
-\item \textbf{Deep Learning:} PyTorch, Two-Tower Networks, CNNs, RNNs, LSTMs, Transformers, GNNs (PyTorch Geometric), Embeddings, RAG
+\item \textbf{Deep Learning:} PyTorch, Two-Tower Networks, CNNs, RNNs, LSTMs, Transformers, GNNs (PyG), Embeddings, RAG
 \item \textbf{Data \& Databases:} NumPy, Pandas, SQLite, MongoDB, Weaviate (vector DB), Neo4j (graph DB)
-\item \textbf{Backend \& Tools:} FastAPI, REST APIs, Node.js, NestJS, React, Git, Docker, Docker Compose, Microsoft Azure (Azure OpenAI Service)
+\item \textbf{Backend \& Tools:} FastAPI, REST APIs, Node.js, NestJS, React, Git, Docker, Docker Compose, Azure OpenAI
 \end{itemize}
 \end{resumeSection}
 
