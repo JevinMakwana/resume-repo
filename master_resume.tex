@@ -306,12 +306,21 @@
 \resumeItem{Improved robustness with ensemble strategies (\textbf{weighted averaging and stacking with a meta-learner}); evaluated with \textbf{RMSE and MAE} and optimized for personalized top-$N$ recommendations.}
 \resumeItemListEnd
 
-% ROLES: LLM / GenAI, Distributed Training, ML Systems
-\projectHeading{GPT-2 Style Language Model (124M) with Distributed Training}{}
+% ROLES: LLM / GenAI, Inference Optimization, ML Systems
+\projectHeading{End-to-End LLM from Scratch --- Modern Transformer Architecture \& KV Cache Inference Optimization}{}
 \resumeItemListStart
-\resumeItem{Implemented a GPT-2 style Transformer with \textbf{124M parameters} in PyTorch and pretrained it on the \textbf{FineWeb-Edu 10B-token corpus}.}
-\resumeItem{Scaled training with \textbf{PyTorch Distributed Data Parallel (DDP) on 2 GPUs} and \textbf{mixed precision} for higher throughput and lower memory use.}
+\resumeItem{Designed and trained a GPT-style decoder-only Transformer, implementing \textbf{scaled dot-product self-attention, causal masking, multi-head attention, FFNs, residual connections, and layer normalization}; achieved a training loss reduction from \textbf{5.51 to 1.11} over 400 steps.}
+\resumeItem{Upgraded the baseline GPT to a LLaMA-style architecture using \textbf{RMSNorm and RoPE}, incorporating modern normalization, rotary positional encoding, and gated feed-forward transformations.}
+\resumeItem{Optimized autoregressive inference using \textbf{per-layer KV caching} and \textbf{prefill/decode execution}, reusing historical Key/Value states to eliminate redundant computation and achieve up to \textbf{7.66$\times$ CPU} and \textbf{4.52$\times$ GPU speedup} on a 134M-parameter model.}
+\resumeItem{Benchmarked CPU/GPU execution and analyzed \textbf{KV-cache memory scaling, arithmetic intensity, and Roofline-based compute-versus-memory bottlenecks}.}
 \resumeItemListEnd
+
+% ALTERNATE: GPT-2 pretraining version (uncomment to use)
+% \projectHeading{GPT-2 Style Language Model (124M) with Distributed Training}{}
+% \resumeItemListStart
+% \resumeItem{Implemented a GPT-2 style Transformer with \textbf{124M parameters} in PyTorch and pretrained it on the \textbf{FineWeb-Edu 10B-token corpus}.}
+% \resumeItem{Scaled training with \textbf{PyTorch Distributed Data Parallel (DDP) on 2 GPUs} and \textbf{mixed precision} for higher throughput and lower memory use.}
+% \resumeItemListEnd
 
 % ROLES: Computer Vision, Perception, Data Science (statistical testing)
 \projectHeading{Image Classification \& Semantic Segmentation (Computer Vision)}{}
