@@ -92,61 +92,54 @@
 % SECTION BOX
 %===========================================================
 
+% The header is the box's own title bar, so it always lines up with the border.
 \newenvironment{resumeSection}[1]
-{
+{%
     \begin{tcolorbox}[
         enhanced,
         breakable, % lets a section continue on the next page
         colback=white,
         colframe=bordergray,
+        colbacktitle=sectiongray,
+        coltitle=sectionred,
+        fonttitle=\bfseries\large,
+        title={#1},
         boxrule=0.45pt,
+        titlerule=0pt,
         arc=0pt,
         outer arc=0pt,
-        left=2pt,
-        right=6pt,
-        top=0pt,
-        bottom=1.5pt,
+        left=4pt,
+        right=4pt,
+        top=3pt,
+        bottom=2pt,
+        toptitle=2pt,
+        bottomtitle=2pt,
         boxsep=0pt,
-        before skip=2.5pt,
-        after skip=2.5pt
-    ]
-
-    % Section header
-    \noindent
-    \colorbox{sectiongray}{
-        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{
-            \vspace{1pt}
-            \textcolor{sectionred}{\textbf{\large #1}}
-            \vspace{1pt}
-        }
-    }
-
-    \vspace{2pt}
+        before skip=3pt,
+        after skip=3pt
+    ]%
 }
-{
-    \end{tcolorbox}
+{%
+    \end{tcolorbox}%
 }
+
 %===========================================================
 % PROJECT HEADING
 %===========================================================
 
-\newcommand{\projectHeading}[2]{
-
+% The % signs at line ends stop stray spaces from shifting the grey bar.
+\newcommand{\projectHeading}[2]{%
     \noindent
-    \colorbox{titlegray}{
-        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{
-            \vspace{1pt}
-
-            \textbf{\color{projectblue}#1}
-            \hfill
-            \textit{#2}
-
-            \vspace{1pt}
-        }
-    }
-
+    \colorbox{titlegray}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+            % If #2 does not fit beside the title, it moves to its own right-aligned line.
+            \strut\textbf{\color{projectblue}#1}%
+            \nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil\mbox{\textit{#2}}%
+            \parfillskip=0pt\par%
+        }%
+    }\par
     \nopagebreak % keep heading with its first bullet
-    \vspace{1pt}
+    \vspace{1pt}%
     \nopagebreak
 }
 
@@ -155,37 +148,17 @@
 % Company | Job Title | Date
 %===========================================================
 
-\newcommand{\experienceHeading}[3]{
-
+\newcommand{\experienceHeading}[3]{%
     \noindent
-    \colorbox{titlegray}{
-        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{
-            \vspace{1pt}
-
-            \begin{tabular*}{\linewidth}{
-                @{}
-                l
-                @{\hspace{100pt}}
-                l
-                @{\extracolsep{\fill}}
-                r
-                @{}
-            }
-
-            \textbf{\color{projectblue}#1}
-            &
-            \textit{#2}
-            &
-            \textbf{#3}
-
-            \end{tabular*}
-
-            \vspace{1pt}
-        }
-    }
-
+    \colorbox{titlegray}{%
+        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+            \strut
+            \makebox[0.36\linewidth][l]{\textbf{\color{projectblue}#1}}%
+            \textit{#2}\hfill\textbf{#3}%
+        }%
+    }\par
     \nopagebreak % keep heading with its first bullet
-    \vspace{1pt}
+    \vspace{1pt}%
     \nopagebreak
 }
 
@@ -239,9 +212,10 @@
 
 \begin{resumeSection}{ACADEMIC PROFILE}
 \noindent
-\begin{tabular*}{\linewidth}{@{}p{0.37\linewidth}@{\extracolsep{\fill}}p{0.11\linewidth}@{\extracolsep{\fill}}p{0.40\linewidth}@{\extracolsep{\fill}}r@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
 \textbf{M.Tech in Computational and Data Science} & \textbf{CGPA: 7.2} & \textbf{Indian Institute of Science, Bangalore} & \textbf{2025 -- 2027} \\[2pt]
 \hline
+\rule{0pt}{11pt}%
 \textbf{B.Tech in Computer Science and Engineering} & \textbf{CGPA: 7.72} & \textbf{Indian Institute of Information Technology, Surat} & \textbf{2020 -- 2024} \\[2pt]
 \end{tabular*}
 \end{resumeSection}
