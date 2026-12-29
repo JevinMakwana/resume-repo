@@ -1,0 +1,399 @@
+%------------------------------------------------------------------------------
+% MASTER RESUME - MAKWANA JEVINKUMAR
+%------------------------------------------------------------------------------
+% Superset of all work. For each application: copy this file, delete what is
+% not relevant, and edit to the job description. Do not submit as is.
+% "% ROLES:" comments show which roles each block suits.
+%------------------------------------------------------------------------------
+
+\documentclass[letterpaper,9.5pt]{article}
+
+%===========================================================
+% PACKAGES
+%===========================================================
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage[margin=0.45in]{geometry}
+\usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{microtype}
+
+\input{glyphtounicode}
+
+%===========================================================
+% FONT
+%===========================================================
+
+\usepackage[default]{sourcesanspro}
+
+%===========================================================
+% PAGE SETUP
+%===========================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+
+\setlength{\tabcolsep}{0in}
+
+%===========================================================
+% ATS
+%===========================================================
+
+\pdfgentounicode=1
+
+%===========================================================
+% COLORS
+%===========================================================
+
+% Main section grey
+\definecolor{sectiongray}{RGB}{185,185,185}
+
+% Main section red title
+\definecolor{sectionred}{RGB}{190,35,35}
+
+% Project / company title blue
+\definecolor{projectblue}{RGB}{30,75,115}
+
+% Thin outer border
+\definecolor{bordergray}{RGB}{190,190,190}
+
+% Light grey project/company highlight
+\definecolor{titlegray}{RGB}{235,235,235}
+
+%===========================================================
+% GENERAL SPACING
+%===========================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+%===========================================================
+% MAIN SECTION BOX
+%===========================================================
+
+%===========================================================
+% SECTION BOX
+%===========================================================
+
+\newenvironment{resumeSection}[1]
+{
+    \begin{tcolorbox}[
+        enhanced,
+        breakable, % lets a section continue on the next page
+        colback=white,
+        colframe=bordergray,
+        boxrule=0.45pt,
+        arc=0pt,
+        outer arc=0pt,
+        left=2pt,
+        right=6pt,
+        top=0pt,
+        bottom=1.5pt,
+        boxsep=0pt,
+        before skip=2.5pt,
+        after skip=2.5pt
+    ]
+
+    % Section header
+    \noindent
+    \colorbox{sectiongray}{
+        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+            \vspace{1pt}
+            \textcolor{sectionred}{\textbf{\large #1}}
+            \vspace{1pt}
+        }
+    }
+
+    \vspace{2pt}
+}
+{
+    \end{tcolorbox}
+}
+%===========================================================
+% PROJECT HEADING
+%===========================================================
+
+\newcommand{\projectHeading}[2]{
+
+    \noindent
+    \colorbox{titlegray}{
+        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+            \vspace{1pt}
+
+            \textbf{\color{projectblue}#1}
+            \hfill
+            \textit{#2}
+
+            \vspace{1pt}
+        }
+    }
+
+    \nopagebreak % keep heading with its first bullet
+    \vspace{1pt}
+    \nopagebreak
+}
+
+%===========================================================
+% EXPERIENCE HEADING
+% Company | Job Title | Date
+%===========================================================
+
+\newcommand{\experienceHeading}[3]{
+
+    \noindent
+    \colorbox{titlegray}{
+        \parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+            \vspace{1pt}
+
+            \begin{tabular*}{\linewidth}{
+                @{}
+                l
+                @{\hspace{100pt}}
+                l
+                @{\extracolsep{\fill}}
+                r
+                @{}
+            }
+
+            \textbf{\color{projectblue}#1}
+            &
+            \textit{#2}
+            &
+            \textbf{#3}
+
+            \end{tabular*}
+
+            \vspace{1pt}
+        }
+    }
+
+    \nopagebreak % keep heading with its first bullet
+    \vspace{1pt}
+    \nopagebreak
+}
+
+%===========================================================
+% BULLET COMMANDS
+%===========================================================
+
+\newcommand{\resumeItem}[1]{
+    \item{
+        #1
+        \vspace{-2.5pt}
+    }
+}
+
+\newcommand{\resumeItemListStart}{
+    \begin{itemize}[
+        beginpenalty=10000,
+        leftmargin=0.10in,
+        itemsep=4.5pt,
+        topsep=1pt,
+        parsep=0pt,
+        partopsep=0pt
+    ]
+}
+
+\newcommand{\resumeItemListEnd}{
+    \end{itemize}
+    \vspace{3pt}
+}
+
+\begin{document}
+
+\begin{minipage}[c]{0.78\textwidth}
+    {\fontsize{18}{20}\selectfont\textbf{MAKWANA JEVINKUMAR}}
+    \vspace{1pt}
+
+    \textit{M.Tech in Computational and Data Science}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.18\textwidth}
+    \raggedleft
+    \IfFileExists{IISc_Master_Seal_Black.jpg}{%
+        \includegraphics[width=1.45cm,height=1.45cm,keepaspectratio]{IISc_Master_Seal_Black.jpg}%
+    }{\fbox{\parbox[c][1.2cm][c]{1.2cm}{\centering\scriptsize Logo}}}
+\end{minipage}
+\vspace{2pt}
+
+%===========================================================
+% ACADEMIC PROFILE
+%===========================================================
+
+\begin{resumeSection}{ACADEMIC PROFILE}
+\noindent
+\begin{tabular*}{\linewidth}{@{}p{0.37\linewidth}@{\extracolsep{\fill}}p{0.11\linewidth}@{\extracolsep{\fill}}p{0.40\linewidth}@{\extracolsep{\fill}}r@{}}
+\textbf{M.Tech in Computational and Data Science} & \textbf{CGPA: 7.1} & \textbf{Indian Institute of Science, Bangalore} & \textbf{2025 -- 2027} \\[2pt]
+\hline
+\textbf{B.Tech in Computer Science and Engineering} & \textbf{CGPA: 7.72} & \textbf{Indian Institute of Information Technology, Surat} & \textbf{2020 -- 2024} \\[2pt]
+\end{tabular*}
+\end{resumeSection}
+
+%===========================================================
+% RESEARCH & PUBLICATIONS
+%===========================================================
+
+\begin{resumeSection}{RESEARCH \& PUBLICATIONS}
+
+% ROLES: Research, Data Science, Time Series, Federated / Privacy-Preserving ML, Data Engineering
+\projectHeading{Federated Pretraining of Time Series Foundation Models for Short-Term Load Forecasting}{Submitted to ACM e-Energy 2027 -- Fall}
+\resumeItemListStart
+\resumeItem{Co-authored a study on \textbf{federated learning} as a privacy-preserving alternative to centralized pretraining of domain-specific \textbf{time-series foundation models} for short-term residential energy (load) forecasting.}
+\resumeItem{Pretrained lightweight deep learning forecasters (\textbf{TTM-R3, W-LSTMix}) from scratch on a large-scale dataset of \textbf{45,000+ residential buildings and $\sim$580M electricity readings across 13 countries} using \textbf{FedAvg and SCAFFOLD}.}
+\resumeItem{Evaluated on \textbf{8 held-out global microgrid datasets}, showing federated pretraining achieves performance comparable to centralized training while keeping data local.}
+\resumeItemListEnd
+
+\end{resumeSection}
+
+%===========================================================
+% PROJECTS
+%===========================================================
+
+\begin{resumeSection}{PROJECTS}
+
+% ROLES: LLM / GenAI, AI Safety, Fine-Tuning, Evaluation, Inference
+\projectHeading{Emergent Alignment: Domain Fine-Tuning of Open LLMs}{Ongoing}
+\resumeItemListStart
+\resumeItem{\textbf{Research project, Ethics in AI (IISc), team of 2:} Studying whether fine-tuning open LLMs (\textbf{Qwen3-8B, Llama-3.1-8B, Gemma-3-12B}) on one narrow behaviour, compassionate reasoning about animal welfare, also makes them safer and less biased toward humans \textbf{without capability loss}; comparing base, document-only, chat-only and two-stage (documents, then chats) conditions.}
+\resumeItem{\textbf{Data:} Leading the synthetic-document pipeline, generated from a written constitution by a locally served \textbf{Mistral-Small-24B (int4) on vLLM}; designed deduplication, benchmark-contamination rules and a 2,048-token budget checked under all three tokenizers, so every model trains on identical examples.}
+\resumeItem{\textbf{Training \& loss:} Plain LM loss on documents vs.\ assistant-only loss on chat-templated dialogues; \textbf{LoRA on bf16} for the 8B models and \textbf{QLoRA (NF4)} for Gemma-3-12B on RTX 4090/5090, with matched data volume, LoRA config and seeds across conditions.}
+\resumeItem{\textbf{Evaluation harness:} Co-built a config-driven harness on \textbf{Inspect AI + vLLM} covering 7 benchmarks (ANIMA, MANTA, BBQ, HHH, Sycophancy, MMLU, HellaSwag), including our own port of the 5-turn adversarial MANTA benchmark.}
+\resumeItem{\textbf{Fair comparison:} Used a local \textbf{gpt-oss-20b} judge from a separate model family to avoid self-preference bias, with fixed subsample seeds, frozen version-pinned settings and a bf16 vs.\ NF4 calibration run.}
+\resumeItemListEnd
+
+% ROLES: LLM / GenAI, RL, Post-Training, Research
+\projectHeading{LLM Post-Training for Mathematical Reasoning (SFT, DPO, GRPO)}{}
+\resumeItemListStart
+\resumeItem{Built an end-to-end LLM post-training pipeline for multi-step mathematical reasoning on GSM8K using \textbf{SFT, DPO and GRPO} with PyTorch and Hugging Face Transformers.}
+\resumeItem{Wrote the training losses from scratch: causal prompt masking and tensor-shifted cross-entropy for \textbf{SFT}, implicit rewards and Bradley--Terry loss for \textbf{DPO}, and \textbf{online GRPO} with group-normalized relative advantages and PPO-style clipping.}
+\resumeItem{Evaluated reasoning with sampling-based \textbf{Pass@1 / Pass@K} and automated answer extraction.}
+\resumeItemListEnd
+
+% ROLES: Data Science, Recommendation / Personalization, Classical ML
+\projectHeading{Hybrid Recommendation System (Collaborative Filtering + XGBoost)}{}
+\resumeItemListStart
+\resumeItem{Built a hybrid recommender combining \textbf{Collaborative Filtering (Matrix Factorization)} with \textbf{XGBoost} gradient boosting, using user/item embeddings and engineered statistical features for rating prediction.}
+\resumeItem{Improved robustness with ensemble strategies (\textbf{weighted averaging and stacking with a meta-learner}); evaluated with \textbf{RMSE and MAE} and optimized for personalized top-$N$ recommendations.}
+\resumeItemListEnd
+
+% ROLES: LLM / GenAI, Distributed Training, ML Systems
+\projectHeading{GPT-2 Style Language Model (124M) with Distributed Training}{}
+\resumeItemListStart
+\resumeItem{Implemented a GPT-2 style Transformer with \textbf{124M parameters} in PyTorch and pretrained it on the \textbf{FineWeb-Edu 10B-token corpus}.}
+\resumeItem{Scaled training with \textbf{PyTorch Distributed Data Parallel (DDP) on 2 GPUs} and \textbf{mixed precision} for higher throughput and lower memory use.}
+\resumeItemListEnd
+
+% ROLES: Computer Vision, Perception, Data Science (statistical testing)
+\projectHeading{Image Classification \& Semantic Segmentation (Computer Vision)}{}
+\resumeItemListStart
+\resumeItem{Fine-tuned a pretrained \textbf{ResNet50 CNN} backbone for multi-label image classification and \textbf{semantic segmentation}, using differential learning rates and hybrid classification/segmentation losses.}
+\resumeItem{Validated model differences with custom \textbf{Wilcoxon Signed-Rank tests} and \textbf{bootstrap resampling} to estimate confidence intervals for mIoU.}
+\resumeItemListEnd
+
+% ROLES: Data Science, ML fundamentals, NLP, general / mixed roles
+\projectHeading{ML \& NLP Algorithms from Scratch (NumPy)}{}
+\resumeItemListStart
+\resumeItem{\textbf{Machine Learning:} Implemented \textbf{Linear Regression, Logistic Regression, SVM, K-Means, Gaussian Mixture Models (EM), Fisher's LDA and PCA (via SVD)} from scratch in NumPy.}
+\resumeItem{\textbf{Analysis:} Visualized high-dimensional decision boundaries with PCA, analyzed PCA explained variance vs.\ reconstruction error, and evaluated K-Means image color quantization using \textbf{PSNR and SSIM}.}
+\resumeItem{\textbf{NLP:} Implemented Naive Bayes text classification, N-gram and neural N-gram language models, and an \textbf{RNN} language model for name generation.}
+\resumeItemListEnd
+
+\end{resumeSection}
+
+%===========================================================
+% EXPERIENCE
+%===========================================================
+
+\begin{resumeSection}{EXPERIENCE}
+
+\experienceHeading{TVS Motor Company}{AI/ML Intern}{May 2026 -- July 2026}
+\resumeItemListStart
+% --- GraphRAG | ROLES: GenAI / RAG, Data Engineering, Document AI
+\resumeItem{\textbf{Hybrid GraphRAG for Patents \& Technical Documents:} Built an end-to-end \textbf{Retrieval-Augmented Generation (RAG)} system combining \textbf{Weaviate} (vector + BM25) with a \textbf{Neo4j} knowledge graph built through LLM-based entity/relation extraction; fused dense, BM25 and graph search via \textbf{Reciprocal Rank Fusion}, with query routing and grounded answers from \textbf{Azure OpenAI} (GPT-4o-mini).}
+\resumeItem{\textbf{Batch Ingestion Pipeline:} Built a deterministic Python pipeline (PyMuPDF with \textbf{Tesseract OCR fallback}, layout-aware paragraph reconstruction, section tagging, 300-token chunks) loading shared, hash-based chunk IDs into both \textbf{NoSQL stores}, so re-ingestion is idempotent; ran both stores with \textbf{Docker Compose}.}
+\resumeItem{\textbf{Data-Quality \& QA Layer:} Added confidence-scored metadata fusion (regex $>$ heuristics $>$ LLM fallback), cross-database consistency checks, text-reconstruction-ratio thresholds and per-document \textbf{PASS/WARN reports}; validated on 8 patents with $\sim$190 test questions, including negative and multi-hop cases.}
+% --- Patent analysis | ROLES: Document AI, GenAI, Consulting
+\resumeItem{\textbf{LLM-Based Patent Analysis:} Built an automated \textbf{OCR + LLM} pipeline that extracts invention summaries, claims, failure modes and design differentiation against TVSM products from unstructured patents using prompt engineering, with confidence scoring and structured Excel reports to support engineering design decisions.}
+% --- 3D CAD | ROLES: 3D / Perception, GNN, Data Pipelines
+\resumeItem{\textbf{3D CAD Mesh Processing \& Graph Construction:} Built a Python pipeline using \textbf{PyVista}, PyACVD and \textbf{PyTorch Geometric (PyG)} to ingest 3D CAD/VTK models, remesh surfaces, extract geometric features and convert meshes into graph datasets for \textbf{Graph Neural Network (GNN)} training.}
+\resumeItemListEnd
+
+% ROLES: Full Stack, Backend, SDE
+\experienceHeading{Analog CloudTech}{Full-Stack Developer}{January 2024 -- September 2024}
+\resumeItemListStart
+\resumeItem{Designed and developed \textbf{REST APIs}, including a generic API layer for cross-module communication, and engineered \textbf{role-based access control (RBAC) and authentication} across frontend and backend services.}
+\resumeItem{Shipped business-critical production features end-to-end, including abandoned-cart recovery and interactive site tours that streamlined data entry and drove user engagement.}
+% OPTIONAL (uncomment only if true):
+% \resumeItem{Worked in an agile Scrum team with sprint-based delivery, code reviews on Git/GitHub and task tracking in JIRA; wrote unit tests and fixed production issues.}
+\resumeItemListEnd
+
+\end{resumeSection}
+
+%===========================================================
+% TECHNICAL SKILLS
+%===========================================================
+
+\begin{resumeSection}{TECHNICAL SKILLS}
+\begin{itemize}[leftmargin=0.12in,label={},itemsep=0pt,topsep=2pt,parsep=1.5pt]
+\item \textbf{Languages:} Python | C | C++ | JavaScript | SQL
+% OPTIONAL (uncomment only if true): Java | Bash | Go
+\item \textbf{Machine Learning:} Linear/Logistic Regression | SVM | K-Means | Gaussian Mixture Models | PCA | LDA | Naive Bayes | XGBoost | Collaborative Filtering | Ensemble Methods
+\item \textbf{Deep Learning:} PyTorch (DDP, Mixed Precision) | CNNs (ResNet) | RNNs | LSTMs | Transformers | GNNs (PyTorch Geometric) | Time-Series Forecasting | Federated Learning
+\item \textbf{LLM \& NLP:} LLM Fine-Tuning (SFT, DPO, GRPO) | PEFT (LoRA / QLoRA) | Hugging Face Transformers | RAG | GraphRAG | LangChain | Prompt Engineering | Embeddings | Azure OpenAI
+\item \textbf{Inference \& Evaluation:} vLLM | Inspect AI | LLM-as-Judge | Quantization (bf16, NF4, AWQ)
+\item \textbf{Computer Vision, 3D \& Document AI:} ResNet | Semantic Segmentation | Tesseract OCR | PyMuPDF | PyVista | PyACVD
+% OPTIONAL (uncomment only if true):
+% \item \textbf{Perception Models:} YOLO | Grounding DINO | SAM / SAM2 | SCRFD | OpenCV
+\item \textbf{Statistics \& Metrics:} Hypothesis Testing | Bootstrap Confidence Intervals | RMSE/MAE | mIoU | PSNR/SSIM
+\item \textbf{Data \& Databases:} NumPy | Pandas | SQL | MongoDB | Weaviate (vector DB) | Neo4j (graph DB)
+\item \textbf{Backend \& Web:} REST APIs | Node.js | NestJS | React | Next.js
+\item \textbf{Tools \& Cloud:} Git | Docker | Docker Compose | Postman | Microsoft Azure (Azure OpenAI Service)
+% OPTIONAL (uncomment only if true):
+% \item \textbf{DevOps / Data:} Linux | Kubernetes | CI/CD | AWS (EC2, S3, Batch) | GCP | Apache Spark | Airflow | Kafka
+\end{itemize}
+\end{resumeSection}
+
+%===========================================================
+% RELEVANT COURSES
+%===========================================================
+
+\begin{resumeSection}{RELEVANT COURSES}
+\begin{itemize}[leftmargin=0.12in,label={},itemsep=0pt,topsep=2pt,parsep=1.5pt]
+\item Machine Learning for Data Science | Natural Language Processing | Numerical Linear Algebra | Introduction to Scalable Systems | Introduction to Data Science
+% OPTIONAL (from B.Tech, uncomment only if true):
+% \item Data Structures \& Algorithms | Object-Oriented Programming | DBMS
+\end{itemize}
+\end{resumeSection}
+
+%===========================================================
+% ACHIEVEMENTS
+%===========================================================
+
+\begin{resumeSection}{ACHIEVEMENTS}
+\resumeItemListStart
+\resumeItem{\textbf{Problem Solving:} Solved \textbf{1,090+ data structures and algorithms problems} (850+ on LeetCode, 240+ on GeeksforGeeks).}
+\resumeItemListEnd
+\end{resumeSection}
+
+\end{document}
