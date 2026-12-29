@@ -290,6 +290,15 @@
 \resumeItem{Evaluated reasoning with sampling-based \textbf{Pass@1 / Pass@K} and automated answer extraction.}
 \resumeItemListEnd
 
+% ROLES: Data Science, Applied ML, Recommendation / Personalization / Ranking, ML Engineering, Product Analytics (A/B testing)
+\projectHeading{Two-Stage Retail Recommendation System (Retrieval + Learning-to-Rank)}{}
+\resumeItemListStart
+\resumeItem{\textbf{Retrieval \& ranking:} Built an end-to-end recommender on \textbf{759,501 real retail purchases}: five retrieval sources (popularity, buy-again, item-item, \textbf{ALS matrix factorization} written in NumPy, and a \textbf{PyTorch two-tower} network) merged by \textbf{Reciprocal Rank Fusion} into 100 candidates, then re-ranked by \textbf{LightGBM LambdaRank}.}
+\resumeItem{\textbf{Results:} Reached \textbf{0.380 NDCG@10 vs.\ 0.339} for the strongest simple baseline (popularity: 0.142) on a held-out four-week window with 1,394 customers, using time-based splits, full-catalogue ranking and automated leakage tests.}
+\resumeItem{\textbf{Statistical testing:} Confirmed the gain with a pre-specified \textbf{paired permutation test} ($p < 0.001$), a \textbf{bootstrap 95\% interval} (+0.034 to +0.047) and Holm-corrected secondary tests; designed a \textbf{simulated A/B test} with sample-size, SRM, A/A and power checks.}
+\resumeItem{\textbf{Serving:} Deployed locally with \textbf{FastAPI}, SQLite and a \textbf{Streamlit} dashboard at \textbf{34 ms p95 latency} on a laptop CPU; new purchases update recommendations without retraining, and new customers get a popularity fallback.}
+\resumeItemListEnd
+
 % ROLES: Data Science, Recommendation / Personalization, Classical ML
 \projectHeading{Hybrid Recommendation System (Collaborative Filtering + XGBoost)}{}
 \resumeItemListStart
