@@ -1,0 +1,188 @@
+% ============================================================
+% Tailored for: SAP Labs India -- Campus Hiring 2026 (single resume, all roles)
+%   AI Engineer | Data Science Engineer | Data Engineer |
+%   Associate ML Engineer (Full Stack, Document AI) |
+%   AI Core Cloud Ops DevOps Engineer | Associate Consultant (Industry & LoB AI)
+% Common thread: Python + ML/DL + GenAI (LLMs, RAG, vector DBs) + data
+% pipelines + backend/REST APIs + full-stack web + Git/Docker/Azure.
+% Lines marked "% OPTIONAL" are commented out: uncomment ONLY if true.
+% ============================================================
+
+\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm,columnsep=1.5cm}
+
+\usepackage{paracol}
+\usepackage{needspace}
+
+\ifxetexorluatex
+  \setmainfont{Latin Modern Roman}
+\else
+  \usepackage{lmodern}
+\fi
+
+\definecolor{VividPurple}{HTML}{3E0097}
+\definecolor{SlateGrey}{HTML}{000000}
+\definecolor{LightGrey}{HTML}{000000}
+\definecolor{headingcolor}{HTML}{000000}
+
+\colorlet{tagline}{black}
+\colorlet{heading}{black}
+\colorlet{headingrule}{black}
+\colorlet{accent}{black}
+\colorlet{emphasis}{black}
+\colorlet{body}{black}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\addbibresource{sample.bib}
+
+\begin{document}
+
+\nocite{*}
+
+\name{JEVIN MAKWANA}
+\tagline{M.Tech (Computational \& Data Science), IISc Bangalore \textbar\ B.Tech (CSE), IIIT Surat}
+
+\makecvheader
+
+\AtBeginEnvironment{itemize}{\small}
+
+% ============================================================
+% INTERNSHIP  (AI Eng, Data Sci, Data Eng, ML Eng/Document AI, Consultant)
+% ============================================================
+
+\cvsection{Internship}
+\textbf{AI/ML Intern, TVS Motor Company} \hfill May 2026 -- July 2026 \\
+\vspace{0.2em}
+\begin{itemize}
+    \item \textbf{Hybrid GraphRAG for Enterprise Technical Documents:} Built an end-to-end \textbf{RAG} application combining \textbf{Weaviate} vector search (embeddings) with a \textbf{Neo4j} knowledge graph, covering document ingestion, entity/relation extraction and \textbf{LLM}-based Q\&A served via \textbf{Azure OpenAI}.
+    \item \textbf{Intelligent Document Processing for Patent Analysis:} Built an automated \textbf{OCR + LLM} pipeline that extracts invention summaries, claims and failure modes from unstructured patent documents using prompt engineering, with confidence scoring and structured Excel outputs to support engineering design decisions.
+    \item \textbf{3D CAD Data Pipeline for GNNs:} Developed a Python data pipeline using \textbf{PyTorch Geometric (PyG)}, PyVista and PyACVD to ingest 3D CAD/VTK models, perform mesh processing and transform surface meshes into graph datasets for \textbf{Graph Neural Network} training.
+\end{itemize}
+
+% ============================================================
+% EXPERIENCE  (ML Eng Full Stack, AI Eng backend, DevOps)
+% ============================================================
+
+\cvsection{Experience}
+\textbf{Full-Stack Developer, Analog CloudTech} \hfill January 2024 -- September 2024 \\
+\vspace{0.2em}
+\begin{itemize}
+    \item Designed and developed \textbf{REST APIs}, including a generic API layer for cross-module communication, and engineered \textbf{role-based access control (RBAC) and authentication} across frontend and backend services.
+    \item Shipped business-critical features end-to-end, including abandoned-cart recovery and interactive site tours that streamlined data entry and drove user engagement.
+    % OPTIONAL (uncomment only if true):
+    % \item Worked in an agile Scrum team with sprint-based delivery, code reviews on Git/GitHub and task tracking in JIRA; wrote unit tests and fixed production issues.
+\end{itemize}
+
+% ============================================================
+% RESEARCH  (Data Sci, AI Eng, Data Eng -- large-scale data)
+% ============================================================
+
+\cvsection{Research \& Publications}
+\textbf{Federated Pretraining of Time Series Foundation Models for Short-Term Load Forecasting} \\
+\textit{Submitted to ACM e-Energy 2027 -- Fall}
+\begin{itemize}
+    \item Co-authored a study on \textbf{federated learning} as a privacy-preserving alternative to centralized pretraining of domain-specific time-series foundation models for residential energy forecasting.
+    \item Pretrained lightweight forecasting models (\textbf{TTM-R3, W-LSTMix}) from scratch on a large-scale dataset of \textbf{45,000+ buildings and $\sim$580M electricity readings across 13 countries} using \textbf{FedAvg and SCAFFOLD}.
+    \item Evaluated on \textbf{8 held-out global microgrid datasets}, showing federated pretraining matches centralized performance while keeping data local.
+\end{itemize}
+
+% ============================================================
+% PROJECTS
+% ============================================================
+
+\cvsection{Projects}
+
+% \projectname{Hybrid Recommendation System}
+% \begin{itemize}
+%     \item Built a hybrid recommender combining \textbf{Collaborative Filtering (Matrix Factorization)} with \textbf{XGBoost}, using user and item embeddings plus engineered statistical features for rating prediction.
+%     \item Improved robustness through \textbf{weighted averaging and stacking with a meta-learner}; evaluated with \textbf{RMSE and MAE} and optimized for personalized top-$N$ recommendations.
+% \end{itemize}
+% \divider \\
+
+\projectname{LLM Post-Training \& Reasoning (SFT, DPO, GRPO)}
+\begin{itemize}
+    \item Built an end-to-end LLM fine-tuning pipeline for multi-step mathematical reasoning on GSM8K using \textbf{SFT, DPO and GRPO} with PyTorch and Hugging Face Transformers.
+    \item Implemented causal prompt masking and tensor-shifted cross-entropy for SFT, \textbf{DPO from scratch} (implicit rewards, Bradley--Terry loss) and \textbf{online GRPO} with group-relative advantages and PPO-style clipping; evaluated with \textbf{Pass@1 / Pass@K}.
+\end{itemize}
+\divider \\
+
+\projectname{GPT-2 Style Language Model (124M) with Distributed Training}
+\begin{itemize}
+    \item Implemented a GPT-2 style Transformer with \textbf{124M parameters} in PyTorch and pretrained it on the \textbf{FineWeb-Edu 10B-token corpus}.
+    \item Scaled training with \textbf{PyTorch Distributed Data Parallel (DDP) on 2 GPUs} and \textbf{mixed precision} for efficient large-scale language modeling.
+\end{itemize}
+\divider \\
+
+\needspace{5\baselineskip}
+\projectname{Image Classification \& Semantic Segmentation}
+\begin{itemize}
+    \item Built multi-label image classification and semantic segmentation pipelines using \textbf{ResNet50} with differential learning rates and hybrid classification/segmentation losses.
+    \item Validated model reliability with custom \textbf{Wilcoxon Signed-Rank tests} and \textbf{bootstrap} confidence intervals for mIoU; implemented \textbf{PCA via SVD} to study explained variance vs.\ reconstruction error.
+\end{itemize}
+\divider \\
+
+\projectname{ML \& NLP Algorithms from Scratch}
+\begin{itemize}
+    \item \textbf{Machine Learning:} Implemented Linear/Logistic Regression, SVM, Gaussian Mixture Models (EM), Fisher's LDA and K-Means in NumPy; visualized decision boundaries with PCA and evaluated clustering-based color quantization with PSNR and SSIM.
+    \item \textbf{NLP:} Implemented Naive Bayes text classification, N-Gram, Neural N-Gram and RNN language models for text generation.
+\end{itemize}
+
+% ============================================================
+% EDUCATION
+% ============================================================
+
+\needspace{6\baselineskip}
+\cvsection{Education}
+
+\textbf{\large Indian Institute of Science, Bangalore} \hfill 2025 -- 2027\\
+M.Tech in Computational and Data Science \hfill CGPA: 7.1\\[5pt]
+
+\textbf{\large Indian Institute of Information Technology, Surat} \hfill 2020 -- 2024\\
+B.Tech in Computer Science \hfill CGPA: 7.72\\[5pt]
+
+% ============================================================
+% TECHNICAL SKILLS
+% ============================================================
+
+\cvsection{Technical Skills}
+
+\begin{tabular}{@{}ll@{}}
+    \textbf{Languages} & Python, C++, C, JavaScript, SQL \\
+    % OPTIONAL (uncomment only if true): add Java / Bash / Go to the line above
+    \textbf{ML / Data Science} & PyTorch, Hugging Face Transformers, PyG, XGBoost, NumPy, Pandas \\
+    \textbf{GenAI / LLMs} & RAG, GraphRAG, LangChain, Prompt Engineering, Embeddings, Azure OpenAI \\
+    \textbf{Databases} & SQL, MongoDB, Weaviate (vector DB), Neo4j (graph DB) \\
+    \textbf{Backend \& Web} & REST APIs, Node.js, NestJS, React, Next.js \\
+    \textbf{Tools \& Cloud} & Git, Docker, Postman, Microsoft Azure (Azure OpenAI Service) \\
+    % OPTIONAL (uncomment only if true):
+    % \textbf{DevOps / Data} & Linux, Kubernetes, CI/CD, AWS / GCP, Apache Spark, Airflow, Kafka \\
+\end{tabular}
+
+% ============================================================
+% COURSES
+% ============================================================
+
+\cvsection{Relevant Courses}
+\begin{tabular}{@{}l@{}}
+    Machine Learning for Data Science \\
+    Natural Language Processing \\
+    Introduction to Scalable Systems \\
+    Numerical Linear Algebra \\
+    Introduction to Data Science \\
+    % OPTIONAL: Data Structures \& Algorithms, Object-Oriented Programming, DBMS (from B.Tech)
+\end{tabular}
+
+% ============================================================
+% ACHIEVEMENTS
+% ============================================================
+
+\cvsection{Achievements}
+
+\begin{itemize}
+    \item Solved 850+ DSA problems on LeetCode and 240+ on GeeksForGeeks.
+\end{itemize}
+
+\end{document}

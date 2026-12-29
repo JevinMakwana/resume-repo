@@ -1,0 +1,195 @@
+% ============================================================
+% Tailored for: Humyn Labs -- ML Engineer (Perception / Auto-Annotation)
+% Emphasis: fine-tuning a base model on a new domain (data, loss and
+% eval decisions), evaluation / QA harnesses with fixed thresholds,
+% batch inference (vLLM), quantization, computer vision, 3D data,
+% data-quality pipelines, Python + PyTorch, Docker.
+% Lines marked "% OPTIONAL" are commented out: uncomment ONLY if true.
+% ============================================================
+
+\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm,columnsep=1.5cm}
+
+\usepackage{paracol}
+\usepackage{needspace}
+\usepackage{tabularx}
+
+\ifxetexorluatex
+  \setmainfont{Latin Modern Roman}
+\else
+  \usepackage{lmodern}
+\fi
+
+\definecolor{VividPurple}{HTML}{3E0097}
+\definecolor{SlateGrey}{HTML}{000000}
+\definecolor{LightGrey}{HTML}{000000}
+\definecolor{headingcolor}{HTML}{000000}
+
+\colorlet{tagline}{black}
+\colorlet{heading}{black}
+\colorlet{headingrule}{black}
+\colorlet{accent}{black}
+\colorlet{emphasis}{black}
+\colorlet{body}{black}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\addbibresource{sample.bib}
+
+\begin{document}
+
+\nocite{*}
+
+\name{JEVIN MAKWANA}
+\tagline{M.Tech (Computational \& Data Science), IISc Bangalore \textbar\ B.Tech (CSE), IIIT Surat}
+
+\makecvheader
+
+\AtBeginEnvironment{itemize}{\small}
+
+% ============================================================
+% INTERNSHIP  (3D data, OCR/document pipelines, data quality, Docker)
+% ============================================================
+
+\cvsection{Internship}
+\textbf{AI/ML Intern, TVS Motor Company} \hfill May 2026 -- July 2026 \\
+\vspace{0.2em}
+\begin{itemize}
+    \item \textbf{3D CAD Mesh Processing \& Graph Construction:} Built a Python pipeline using \textbf{PyVista}, PyACVD and \textbf{PyTorch Geometric (PyG)} to process 3D CAD/VTK models, remesh surfaces, extract geometric features and convert meshes into graph datasets for \textbf{Graph Neural Network} training.
+
+    \item \textbf{Hybrid GraphRAG Data Pipeline for Patent \& Research Documents:} Built an end-to-end Python \textbf{batch ingestion pipeline} (PyMuPDF + OCR fallback, paragraph reconstruction, section tagging, confidence-scored metadata extraction) loading deterministic, idempotent chunks into two \textbf{NoSQL stores}: \textbf{Weaviate} (vector + BM25) and \textbf{Neo4j} (LLM-extracted knowledge graph), with cross-store \textbf{data-quality checks} and per-document validation reports.
+    % \item Implemented hybrid retrieval fusing dense, BM25 and graph search via \textbf{Reciprocal Rank Fusion}, with query routing and grounded answers via \textbf{Azure OpenAI} (GPT-4o-mini); validated on 8 patents with $\sim$190 test queries.
+    
+    % \item \textbf{Hybrid GraphRAG over Patents \& Research Papers:} Built a deterministic ingestion pipeline (PyMuPDF with \textbf{Tesseract OCR fallback}, layout-aware paragraph reconstruction, section labelling, 300-token chunks) loading shared, hash-based chunk IDs into \textbf{Weaviate} (dense + BM25) and \textbf{Neo4j}, so re-ingestion is idempotent; fused three retrieval channels with \textbf{Reciprocal Rank Fusion} and generated grounded answers via \textbf{Azure OpenAI}.
+    % \item \textbf{Data-Quality \& QA Layer:} Added confidence-scored metadata fusion (regex $>$ heuristics $>$ LLM fallback), cross-database consistency checks, text-reconstruction-ratio thresholds and per-document \textbf{PASS/WARN reports}; validated on 8 patents with $\sim$190 test questions, including negative and multi-hop cases. Ran both stores with \textbf{Docker Compose}.
+    % \item \textbf{LLM-Based Patent Analysis:} Built an automated \textbf{OCR + LLM} pipeline to extract invention summaries, claims and failure modes, with confidence scoring and structured Excel outputs.
+\end{itemize}
+
+% ============================================================
+% RESEARCH
+% ============================================================
+
+\cvsection{Research \& Publications}
+\textbf{Federated Pretraining of Time Series Foundation Models for Short-Term Load Forecasting} \\
+\textit{Submitted to ACM e-Energy 2027 -- Fall}
+\begin{itemize}
+    \item Pretrained lightweight foundation models (\textbf{TTM-R3, W-LSTMix}) from scratch on \textbf{45,000+ buildings and $\sim$580M electricity readings across 13 countries} using \textbf{FedAvg and SCAFFOLD}.
+    \item Evaluated on \textbf{8 held-out global microgrid datasets}, showing federated pretraining matches centralized performance while keeping data local.
+\end{itemize}
+
+% ============================================================
+% PROJECTS
+% ============================================================
+
+\cvsection{Projects}
+
+\projectname{Emergent Alignment: Domain Fine-Tuning of Open LLMs} \hfill \textit{Ongoing}\\
+\textit{Research project, Ethics in AI (IISc), team of 2}
+\begin{itemize}
+    \item Studying whether fine-tuning open LLMs (\textbf{Qwen3-8B, Llama-3.1-8B, Gemma-3-12B}) on one narrow behaviour, compassionate reasoning about animal welfare, also makes them safer and less biased toward humans \textbf{without capability loss}; comparing base, document-only, chat-only and two-stage (documents, then chats) conditions.
+    \item \textbf{Data:} Leading the synthetic-document pipeline, generated from a written constitution by a locally served \textbf{Mistral-Small-24B (int4) on vLLM}; designed deduplication, benchmark-contamination rules and a 2,048-token budget checked under all three tokenizers, so every model trains on identical examples.
+    \item \textbf{Training \& loss:} Plain LM loss on documents vs.\ assistant-only loss on chat-templated dialogues; \textbf{LoRA on bf16} for the 8B models and \textbf{QLoRA (NF4)} for Gemma-3-12B on RTX 4090/5090, with matched data volume, LoRA config and seeds across conditions.
+    \item \textbf{Evaluation harness:} Co-built a config-driven harness on \textbf{Inspect AI + vLLM} covering 7 benchmarks (ANIMA, MANTA, BBQ, HHH, Sycophancy, MMLU, HellaSwag), including our own port of the 5-turn adversarial MANTA benchmark; a local \textbf{gpt-oss-20b} judge from a separate model family avoids self-preference bias, and fixed subsample seeds, frozen version-pinned settings and a bf16 vs.\ NF4 calibration run keep every comparison fair.
+\end{itemize}
+\divider \\
+
+\projectname{Image Classification \& Semantic Segmentation (Computer Vision)}
+\begin{itemize}
+    \item Fine-tuned a pretrained \textbf{ResNet50} for multi-label image classification and \textbf{semantic segmentation}, using differential learning rates and hybrid classification/segmentation losses.
+    \item Validated model differences with custom \textbf{Wilcoxon Signed-Rank tests} and \textbf{bootstrap confidence intervals for mIoU}; implemented \textbf{PCA via SVD} to study explained variance vs.\ reconstruction error.
+\end{itemize}
+\divider \\
+
+\projectname{LLM Post-Training \& Reasoning (SFT, DPO, GRPO)}
+\begin{itemize}
+    \item Built an end-to-end post-training pipeline for multi-step math reasoning on GSM8K using \textbf{SFT, DPO and GRPO} with PyTorch and Hugging Face Transformers.
+    \item Wrote the training losses myself: causal prompt masking and tensor-shifted cross-entropy for SFT, \textbf{DPO from scratch} (implicit rewards, Bradley--Terry loss) and \textbf{online GRPO} with group-relative advantages and PPO-style clipping; evaluated with sampling-based \textbf{Pass@1 / Pass@K}.
+\end{itemize}
+\divider \\
+
+\projectname{GPT-2 Style Language Model (124M) with Distributed Training}
+\begin{itemize}
+    \item Implemented a GPT-2 style Transformer with \textbf{124M parameters} in PyTorch and pretrained it on the \textbf{FineWeb-Edu 10B-token corpus}.
+    \item Scaled training with \textbf{PyTorch DDP on 2 GPUs} and \textbf{mixed precision} for higher throughput and lower memory use.
+\end{itemize}
+\divider \\
+
+\needspace{5\baselineskip}
+\projectname{ML \& NLP Algorithms from Scratch}
+\begin{itemize}
+    \item Implemented Linear/Logistic Regression, SVM, Gaussian Mixture Models (EM), Fisher's LDA and K-Means in NumPy; evaluated clustering-based \textbf{image color quantization} with \textbf{PSNR and SSIM}.
+    \item Implemented Naive Bayes, N-Gram, Neural N-Gram and RNN language models for text classification and generation.
+\end{itemize}
+
+% ============================================================
+% EXPERIENCE
+% ============================================================
+
+\needspace{6\baselineskip}
+\cvsection{Experience}
+\textbf{Full-Stack Developer, Analog CloudTech} \hfill January 2024 -- September 2024 \\
+\vspace{0.2em}
+\begin{itemize}
+    \item Engineered \textbf{RBAC and authentication} across frontend and backend services and built a generic \textbf{API layer} for cross-module communication.
+    \item Shipped production features end-to-end, including abandoned-cart recovery and interactive site tours.
+\end{itemize}
+
+% ============================================================
+% EDUCATION
+% ============================================================
+
+\needspace{6\baselineskip}
+\cvsection{Education}
+
+\textbf{\large Indian Institute of Science, Bangalore} \hfill 2025 -- 2027\\
+M.Tech in Computational and Data Science \hfill CGPA: 7.1\\[5pt]
+
+\textbf{\large Indian Institute of Information Technology, Surat} \hfill 2020 -- 2024\\
+B.Tech in Computer Science \hfill CGPA: 7.72\\[5pt]
+
+% ============================================================
+% TECHNICAL SKILLS
+% ============================================================
+
+\cvsection{Technical Skills}
+% \begin{tabular}{@{}ll@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+    \textbf{Languages} & Python, C, C++, JavaScript, SQL \\
+    \textbf{Deep Learning} & PyTorch (DDP, Mixed Precision), Hugging Face Transformers, PEFT (LoRA / QLoRA), PyG \\
+    \textbf{Computer Vision / 3D} & ResNet, Semantic Segmentation, Tesseract OCR, PyMuPDF, PyVista, PyACVD \\
+    \textbf{Inference \& Eval} & vLLM, Inspect AI, LLM-as-Judge, Quantization (bf16, NF4, AWQ) \\
+    \textbf{Data / Retrieval} & NumPy, Pandas, Weaviate, Neo4j, MongoDB \\
+    \textbf{MLOps \& Tools} & Docker, Docker Compose, Git, Postman, Azure OpenAI \\
+    \textbf{Backend \& Web} & Node.js, NestJS, REST APIs, React, Next.js \\
+    % OPTIONAL (uncomment only if true):
+    % \textbf{Perception Models} & YOLO, Grounding DINO, SAM / SAM2, SCRFD, OpenCV \\
+    % \textbf{Cloud} & AWS (EC2, S3, Batch), Linux \\
+% \end{tabular}
+\end{tabularx}
+
+% ============================================================
+% COURSES
+% ============================================================
+
+\cvsection{Relevant Courses}
+\begin{tabular}{@{}l@{}}
+    Machine Learning for Data Science \\
+    Natural Language Processing \\
+    Numerical Linear Algebra \\
+    Introduction to Scalable Systems \\
+    Introduction to Data Science \\
+\end{tabular}
+
+% ============================================================
+% ACHIEVEMENTS
+% ============================================================
+
+\cvsection{Achievements}
+
+\begin{itemize}
+    \item Solved 850+ DSA problems on LeetCode and 240+ on GeeksForGeeks.
+\end{itemize}
+
+\end{document}

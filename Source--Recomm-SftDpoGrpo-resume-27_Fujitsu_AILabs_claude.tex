@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+
+\geometry{left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm,columnsep=1.5cm}
+
+\ifxetexorluatex
+  \setmainfont{Lato}
+\else
+  \usepackage[default]{lato}
+\fi
+ 
+\definecolor{VividPurple}{HTML}{3E0097}
+\definecolor{SlateGrey}{HTML}{000000}
+\definecolor{LightGrey}{HTML}{000000}
+\definecolor{headingcolor}{HTML}{000000}
+
+\colorlet{tagline}{black}
+\colorlet{heading}{black}
+\colorlet{headingrule}{black}
+\colorlet{accent}{black}
+\colorlet{emphasis}{black}
+\colorlet{body}{black}
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+\begin{document}
+
+\name{JEVIN MAKWANA}
+\tagline{Machine Learning \& Data Science \textbar\ M.Tech (CDS), IISc Bangalore \textbar\ B.Tech (CSE), IIIT Surat}
+
+\makecvheader
+
+\AtBeginEnvironment{itemize}{\small}
+
+% ============================================================
+% EDUCATION  (moved to top: campus role, eligibility is based on graduation date)
+% ============================================================
+
+\cvsection{Education}
+
+\textbf{\large Indian Institute of Science (IISc), Bangalore} \hfill 2025 -- 2027 (Expected)\\
+M.Tech in Computational and Data Science \hfill CGPA: 7.1\\[3pt]
+\textbf{Relevant Coursework:} Machine Learning for Data Science, Natural Language Processing, Numerical Linear Algebra, Introduction to Data Science, Introduction to Scalable Systems\\[5pt]
+
+\textbf{\large Indian Institute of Information Technology (IIIT), Surat} \hfill 2020 -- 2024\\
+B.Tech in Computer Science and Engineering \hfill CGPA: 7.72\\[3pt]
+
+% ============================================================
+% EXPERIENCE  (internship first: most recent and most relevant)
+% ============================================================
+
+\cvsection{Experience}
+
+\textbf{AI/ML Intern, TVS Motor Company} \hfill May 2026 -- July 2026 \\
+\vspace{0.2em}
+\begin{itemize}
+    \item \textbf{Hybrid GraphRAG for Technical Documents:} Built a hybrid Retrieval-Augmented Generation (RAG) system combining \textbf{Weaviate} vector search with a \textbf{Neo4j} knowledge graph, covering document ingestion, entity/relation extraction (text mining) and LLM-based question answering via \textbf{Azure OpenAI}.
+    \item \textbf{LLM-Based Patent Analysis:} Automated patent analysis with an \textbf{LLM + OCR} pipeline that extracts invention summaries, claims, failure modes and design differentiation against TVSM products, with confidence scoring and structured Excel reports.
+    \item \textbf{3D CAD Feature Extraction \& Graph Construction:} Built a Python pipeline (PyVista, PyACVD, PyTorch Geometric) to process 3D CAD/VTK models through mesh processing and convert surface models into graphs for \textbf{Graph Neural Network (GNN)} applications.
+\end{itemize}
+
+\textbf{Full-Stack Developer, Analog CloudTech} \hfill January 2024 -- September 2024 \\
+\vspace{0.2em}
+\begin{itemize}
+    \item Engineered Role-Based Access Control (RBAC) and user authentication across frontend and backend services.
+    \item Developed generic APIs for cross-module communication and shipped business-critical features including abandoned-cart recovery and interactive site tours.
+\end{itemize}
+
+% ============================================================
+% RESEARCH
+% ============================================================
+
+\cvsection{Research \& Publications}
+\textbf{Federated Pretraining of Time Series Foundation Models for Short-Term Load Forecasting} \\
+\textit{Submitted to ACM e-Energy 2027 -- Fall}
+\begin{itemize}
+    \item Co-authored a study on \textbf{federated learning} as an alternative to centralized pretraining of \textbf{time-series foundation models} for short-term residential energy (load) forecasting.
+    \item Pretrained lightweight deep learning forecasters (\textbf{TTM-R3, W-LSTMix}) from scratch on \textbf{45,000+ residential buildings and $\sim$580M electricity readings across 13 countries} using \textbf{FedAvg and SCAFFOLD}.
+    \item Evaluated on \textbf{8 held-out global microgrid datasets}, showing federated pretraining achieves performance comparable to centralized training while keeping data local (privacy-preserving training).
+\end{itemize}
+
+% ============================================================
+% PROJECTS  (ordered by match with the JD)
+% ============================================================
+
+\cvsection{Projects}
+
+\projectname{Hybrid Recommendation System (Collaborative Filtering + XGBoost)}
+\begin{itemize}
+    \item Built a hybrid recommender combining \textbf{Collaborative Filtering (Matrix Factorization)} with \textbf{XGBoost} gradient boosting, using user/item embeddings and statistical features for rating prediction.
+    \item Improved robustness with ensemble strategies (\textbf{weighted averaging and stacking with a meta-learner}); evaluated with \textbf{RMSE and MAE} and optimized for personalized top-$N$ recommendations.
+\end{itemize}
+\divider \\
+
+\projectname{Classical ML \& NLP Algorithms from Scratch (NumPy)}
+\begin{itemize}
+    \item Implemented \textbf{Linear Regression, Logistic Regression, SVM, K-Means, Gaussian Mixture Models (EM), Fisher's LDA and PCA (via SVD)} from scratch in NumPy.
+    \item Visualized high-dimensional decision boundaries with PCA, analyzed PCA explained variance vs.\ reconstruction error, and evaluated K-Means image color quantization using PSNR and SSIM.
+    \item \textbf{NLP:} Implemented Naive Bayes text classification, N-gram and neural N-gram language models, and an \textbf{RNN} language model for name generation.
+\end{itemize}
+\divider \\
+
+\projectname{Image Classification \& Semantic Segmentation (CNN)}
+\begin{itemize}
+    \item Built multi-label image classification and semantic segmentation pipelines on a \textbf{ResNet50 CNN} backbone with differential learning rates and hybrid classification/segmentation losses.
+    \item Validated model differences statistically using \textbf{Wilcoxon signed-rank tests} and \textbf{bootstrap resampling} to estimate confidence intervals for mIoU.
+\end{itemize}
+\divider \\
+
+\projectname{GPT-2 Style Language Model (Transformer, PyTorch DDP)}
+\begin{itemize}
+    \item Implemented and trained a \textbf{124M-parameter} GPT-2 style Transformer in PyTorch on the \textbf{FineWeb-Edu 10B-token corpus}.
+    \item Scaled training with \textbf{PyTorch Distributed Data Parallel (DDP) on 2 GPUs} and mixed-precision training.
+\end{itemize}
+\divider \\
+
+\projectname{LLM Post-Training for Mathematical Reasoning (SFT, DPO, GRPO)}
+\begin{itemize}
+    \item Built an end-to-end post-training pipeline on GSM8K using \textbf{SFT, DPO and GRPO} with PyTorch and Hugging Face Transformers; implemented DPO (Bradley--Terry loss) and online GRPO (group-normalized advantages, PPO-style clipping) from scratch.
+    \item Evaluated reasoning with sampling-based \textbf{Pass@1 / Pass@K} and automated answer extraction.
+\end{itemize}
+
+% ============================================================
+% TECHNICAL SKILLS  (plain lines instead of a table: parses more reliably, no overflow)
+% ============================================================
+
+\cvsection{Technical Skills}
+
+\textbf{Languages:} Python, SQL, C, C++, JavaScript\\
+\textbf{Machine Learning:} Logistic/Linear Regression, SVM, K-Means, Gaussian Mixture Models, PCA, LDA, Naive Bayes, XGBoost, Collaborative Filtering, Ensemble Methods\\
+\textbf{Deep Learning:} CNNs (ResNet), RNNs, LSTMs, Transformers, GNNs, Time-Series Forecasting, Federated Learning \\
+\textbf{NLP / GenAI:} RAG, GraphRAG, LLM Fine-Tuning (SFT, DPO, GRPO), LangChain, Hugging Face Transformers, Azure OpenAI, OCR\\
+% \textbf{Statistics \& Evaluation:} Hypothesis Testing, Bootstrap Confidence Intervals, RMSE/MAE, mIoU, PSNR/SSIM\\
+\textbf{Libraries \& Frameworks:} PyTorch, PyTorch DDP, NumPy, Pandas, PyTorch Geometric, PyVista\\
+% \textbf{Databases:} SQL, MongoDB, Neo4j, Weaviate\\
+\textbf{Tools \& Web:} Git, Postman, ReactJS, NextJS, NodeJS, NestJS\\
+
+% ============================================================
+% ACHIEVEMENTS
+% ============================================================
+
+\cvsection{Achievements}
+
+\begin{itemize}
+    \item Solved 1,090+ data structures and algorithms problems (850+ on LeetCode, 240+ on GeeksforGeeks).
+\end{itemize}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
